@@ -1,8 +1,6 @@
-
-
-
-
-
+    # # Use this video link for downoad MongoDB .deb 
+   ### file https://youtu.be/f4oPDjYMdF4?si=SlTS9mr08a015yW3
+   **Then use this command in ubuntu**
    sudo dpkg -i mongodb-compass_1.42.0_amd64.deb
    88  sudo service mongod start
    89  cat /etc/lsb-release
