@@ -7,9 +7,9 @@
 
 ===========================================================================================
 
-## Start connection with mysql nodejs
+### Start connection with mysql nodejs
 ### after that u need to check connection of mysql
-
+**create a file name config.js**
  const mysql = require('mysql'); //Import the express dependency
 
 const con=mysql.createConnection({
@@ -26,6 +26,8 @@ con.connect((err)=>{
 });
 
 module.exports = con;
+
+**Now create a file name with mysqlindex.js**
 
 const express = require('express'); //Import the express dependency
 const con = require("./config");
@@ -55,5 +57,51 @@ app.listen(5000);
 
 ===========================================================================================
 
-## Start connection with MongoDB nodejs
+### Start connection with MongoDB nodejs
+**create a file name connectDB.js**
+
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect('mongodb://127.0.0.1:27017/crud', {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      useCreateIndex: true,
+      useFindAndModify: false
+    });
+    console.log(`MongoDB connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error('MongoDB connection error:', error);
+    process.exit(1); // Exit the process if unable to connect to MongoDB
+  }
+};
+
+module.exports = connectDB;
+
+**Now create a file name index.js||mongodbindex.js**
+
+const express = require('express');
+const mongoose = require('mongoose');
+const connectDB = require('./connectDB'); // Assuming your connectDB function is in connectDB.js
+
+const app = express();
+
+// Connect to MongoDB
+connectDB()
+  .then(() => {
+    console.log('MongoDB connected');
+    // Your code that depends on the MongoDB connection should go here
+  })
+  .catch(error => {
+    console.error('MongoDB connection error:', error);
+    process.exit(1); // Exit the process if unable to connect to MongoDB
+  });
+
+// Define your routes and middleware here
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
